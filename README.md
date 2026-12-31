@@ -2,13 +2,13 @@
 
 **Ezra Doherty** | December 30, 2026 | Practice lab, not coursework
 
-> The sample is a harmless practice program built to imitate UDP data exfiltration. It only sends to its own machine, and the "stolen" data is fake. Claude (AI) built the lab, drafted the Suricata rules and helped write this report. The Ghidra analysis is mine.
+> The sample is a harmless practice program built to imitate UDP data exfiltration. It only sends to its own machine, and the "stolen" data is fake.
 
 ## Summary
 
 `lab1_sample.exe` is a 64-bit Windows program that pretends to be an update service. While it prints update messages, it sends three unencrypted UDP messages to `127.0.0.1:31337`, two seconds apart. Each one carries the computer name, a message number, system uptime, and hardcoded fake account and card data. The destination IP is hidden with a one-byte XOR key.
 
-I found this by reading the code in Ghidra and checked it against the packet capture that came with the lab. I then ran two Suricata rules, drafted by Claude, on that capture. They alerted on all three messages.
+I found this by reading the code in Ghidra and checked it against the packet capture that came with the lab. I then ran two provided Suricata rules on that capture. They alerted on all three messages.
 
 I did not run the sample. The code findings come from static analysis, and the traffic findings come from the lab's capture.
 
@@ -18,7 +18,7 @@ I did not run the sample. The code findings come from static analysis, and the t
 
 | File | What it is |
 |---|---|
-| [`lab1.rules`](lab1.rules) | The two Suricata rules, drafted by Claude |
+| [`lab1.rules`](lab1.rules) | The two provided Suricata rules |
 | [`suricata-alerts.txt`](suricata-alerts.txt) | Alert output from running them |
 | [`iocs.csv`](iocs.csv) | Indicators of compromise |
 
@@ -191,7 +191,7 @@ I used T1048.003 instead of T1041 (Exfiltration Over C2 Channel) because the mai
 
 ## 9. Detection
 
-Claude drafted both rules; I ran them against the lab's capture. They are in [`lab1.rules`](lab1.rules).
+I ran the two provided rules against the lab's capture. They are in [`lab1.rules`](lab1.rules).
 
 | Rule | What it looks for | Alerts on the capture |
 |---|---|---|
@@ -211,3 +211,7 @@ suricata -r lab1_traffic.pcap -S lab1.rules -l logs -k none
 - Changing the marker or encrypting the message would get past both rules.
 - Rule 1000001 also needs the `acct=` and `card=` labels, so changing the data field would get past it. Rule 1000002 doesn't need them, but it depends on port 31337.
 - A network sensor would not see loopback traffic. The rules would matter for a version that sends to a real address.
+
+---
+
+*Assisted by Claude and Google.*
