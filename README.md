@@ -1,4 +1,6 @@
-# UDP Exfiltration Malware Lab: Ghidra, Wireshark and Suricata
+# Part 1: UDP Exfiltration Malware Lab (Ghidra, Wireshark and Suricata)
+
+Next: [Part 2: Authentication Logic Analysis and Patch](https://github.com/ezradoherty/ghidra-auth-logic-analysis)
 
 **Ezra Doherty** | December 30, 2026 | Practice lab, not coursework
 
