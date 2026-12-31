@@ -1,0 +1,4 @@
+12/30/2026-15:27:13.978039  [**] [1:1000001:1] LAB1 SXF1 UDP beacon - host info and account data exfil [**] [Classification: A Network Trojan was detected] [Priority: 1] {UDP} 127.0.0.1:36943 -> 127.0.0.1:31337
+12/30/2026-15:27:15.978039  [**] [1:1000001:1] LAB1 SXF1 UDP beacon - host info and account data exfil [**] [Classification: A Network Trojan was detected] [Priority: 1] {UDP} 127.0.0.1:36943 -> 127.0.0.1:31337
+12/30/2026-15:27:17.978039  [**] [1:1000001:1] LAB1 SXF1 UDP beacon - host info and account data exfil [**] [Classification: A Network Trojan was detected] [Priority: 1] {UDP} 127.0.0.1:36943 -> 127.0.0.1:31337
+12/30/2026-15:27:17.978039  [**] [1:1000002:1] LAB1 SXF1 repeated beaconing to UDP 31337 [**] [Classification: A Network Trojan was detected] [Priority: 1] {UDP} 127.0.0.1:36943 -> 127.0.0.1:31337

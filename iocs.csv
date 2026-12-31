@@ -1,0 +1,12 @@
+indicator,value
+File name,lab1_sample.exe
+SHA-256,695d01c0ed5a64e2dc4ec47bf4abe74fa0eeb804d87b60d99d350350b27aedcf
+Destination IP,127.0.0.1
+Encoded IP bytes,06 05 00 19 07 19 07 19 06 (XOR key 0x37)
+Destination port,31337
+Protocol,UDP
+Payload marker,SXF1 (53 58 46 31)
+Payload format,SXF1|<computer name>|<number>|<uptime ms>|acct=LAB-FAKE-0042;card=0000-TEST
+Beacon pattern,"3 messages, 2 seconds apart"
+Console string,Update service starting...
+Console string,Update check complete.
